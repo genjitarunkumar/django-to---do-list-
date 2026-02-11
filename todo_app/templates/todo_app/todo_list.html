@@ -1,0 +1,23 @@
+{% extends 'todo_app/base.html' %}
+
+{% block title %}Collections - Premium To-Do{% endblock %}
+
+{% block content %}
+<h1>My Collections</h1>
+<div class="todo-lists">
+    {% for list in todo_lists %}
+    <div class="todo-item">
+        <div class="todo-content">
+            <h3>{{ list.name }}</h3>
+            <p>{{ list.tasks.count }} tasks • Created {{ list.created_at|date:"M d, Y" }}</p>
+        </div>
+        <a href="{% url 'task-list' list.pk %}" class="btn btn-primary">Open</a>
+    </div>
+    {% empty %}
+    <p style="text-align: center; color: var(--text-muted);">No collections yet. Use the admin panel to add some!</p>
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/admin/" class="btn btn-primary">Go to Admin</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

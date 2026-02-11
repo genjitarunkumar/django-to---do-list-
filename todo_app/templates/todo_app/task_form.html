@@ -1,0 +1,39 @@
+{% extends 'todo_app/base.html' %}
+
+{% block title %}{% if object %}Edit Task{% else %}New Task{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if object %}Edit Task{% else %}Create New Task{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Title</label>
+        {{ form.title }}
+    </div>
+
+    <div class="form-group">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Description</label>
+        {{ form.description }}
+    </div>
+
+    {% if form.completed %}
+    <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+        {{ form.completed }}
+        <label style="font-weight: 600;">Completed</label>
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Due Date</label>
+        {{ form.due_date }}
+    </div>
+
+    <div style="margin-top: 30px; display: flex; gap: 15px;">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{% if object %}{% url 'task-list' object.todo_list.pk %}{% else %}{% url 'task-list' view.kwargs.pk %}{% endif %}"
+            class="btn" style="background: rgba(255,255,255,0.1);">Cancel</a>
+    </div>
+</form>
+{% endblock %}
